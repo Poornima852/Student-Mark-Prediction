@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+</head>
+<body>
+
+    <h1>Student Prediction History</h1>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Study Hours</th>
+            <th>Predicted Marks</th>
+            <th>Date</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record[0] }}</td>
+            <td>{{ record[1] }}</td>
+            <td>{{ record[2] }}</td>
+            <td>{{ record[3] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

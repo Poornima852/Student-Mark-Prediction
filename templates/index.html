@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Marks Prediction</h1>
+
+    <p>Enter your study hours to predict your marks.</p>
+
+    <form method="POST" action="/">
+        <label>Study Hours:</label>
+
+        <input
+            type="number"
+            name="hours"
+            step="any"
+            min="1"
+            max="10"
+            placeholder="Enter study hours(1-10)"
+            required
+        >
+
+        <button type="submit">Predict Marks</button>
+    </form>
+
+    {% if prediction is not none %}
+        <h2>Prediction Result</h2>
+        <h3>Predicted Marks: {{ prediction }}</h3>
+    {% endif %}
+
+    <br>
+
+    <a href="/history">View Prediction History</a>
+
+</body>
+</html>
